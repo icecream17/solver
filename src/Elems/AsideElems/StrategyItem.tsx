@@ -40,7 +40,7 @@ export default class StrategyItem extends React.Component<StrategyItemProps, Str
          success: null,
          successcount: null,
 
-         disabled: false,
+         disabled: this.props.solver.disabled[this.props.index] ?? false,
          isCurrentStrategy: false
       }
 

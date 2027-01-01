@@ -30,11 +30,11 @@
     "vite": "^8.4.6"
   },
   "scripts": {
-    "analyze": "source-map-explorer 'build/static/js/*.js'",
+    "analyze:cra": "source-map-explorer 'build/static/js/*.js'",
     "start": "react-scripts start",
-    "build": "react-scripts build",
-    "build:vite": "vite build",
-    "preview:vite": "vite preview",
+    "build": "vite build",
+    "preview": "vite preview",
+    "build:cra": "react-scripts build",
     "test": "react-scripts test",
     "test:browser": "node scripts/browser-smoke.mjs",
     "eject": "react-scripts eject",

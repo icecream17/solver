@@ -8,7 +8,7 @@
 }
 
 .Candidate.solved {
-   color: lightgreen;
+   color: var(--solved-candidate-color);
 }
 
 .Cell.blue,

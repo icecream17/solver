@@ -20,6 +20,17 @@ Congrats! You've installed all the dependencies!
 
 You can try the current dev code with `yarn start`
 
+## experimental Vite build
+
+```sh
+yarn build:vite
+yarn preview:vite
+```
+
+Vite builds into `dist/` using `index.html` while CRA uses `public/index.html` and `build/`.
+
+Run the production smoke test with `yarn test:browser dist`.
+
 ## production browser smoke test
 
 The regular tests cover behavior in detail. A small Chromium smoke test exercises
@@ -79,6 +90,4 @@ not seem to affect anything. According to Copilot:
 
 ## Node version
 
-This project does not seem to use node, but just in case, this uses `Set.prototype.isSubsetOf`, so your node version must be `>=22.0.0`.
-
-Also, `@types/node` is usually on one of the latest versions, since github actions eventually deprecates old versions of node. If `@types/node` is incompatible with an earlier version of node, you can try downgrading the dependency, or post an issue if it doesn't work.
+Node runs the development, build and test tools, not the browser app. CI uses Node 24 or newer; Vite declares its own Node requirement.

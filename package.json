@@ -17,7 +17,6 @@
   },
   "devDependencies": {
     "@types/jest": "^27.0.2",
-    "@types/node": "^22.0.0",
     "@types/react": "^17.0.34",
     "@types/react-dom": "^17.0.11",
     "eslint-plugin-jest-dom": "^4.0.0",
@@ -26,13 +25,16 @@
     "eslint-plugin-sonarjs": "^0.25.0",
     "eslint-plugin-unicorn": "^40.1.0",
     "eslint-plugin-write-good-comments": "^0.2.0",
-    "playwright": "1.62.1",
-    "source-map-explorer": "^2.5.2"
+    "playwright": "^1.62.1",
+    "source-map-explorer": "^2.5.2",
+    "vite": "^8.4.6"
   },
   "scripts": {
     "analyze": "source-map-explorer 'build/static/js/*.js'",
     "start": "react-scripts start",
     "build": "react-scripts build",
+    "build:vite": "vite build",
+    "preview:vite": "vite preview",
     "test": "react-scripts test",
     "test:browser": "node scripts/browser-smoke.mjs",
     "eject": "react-scripts eject",
@@ -49,9 +51,6 @@
       "last 1 firefox version",
       "last 1 safari version"
     ]
-  },
-  "engines": {
-    "node": ">=22.0.0"
   },
   "packageManager": "yarn@3.8.7"
 }

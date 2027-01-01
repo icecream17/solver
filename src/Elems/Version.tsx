@@ -9,7 +9,7 @@ import StaticComponent from './StaticComponent';
  * <Version />
  */
 function Version () {
-   return <span className="Version">v0.36.6</span>
+   return <span className="Version">v0.36.7</span>
 }
 
 export default StaticComponent(Version)

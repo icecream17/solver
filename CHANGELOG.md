@@ -4,6 +4,13 @@ Note: Many earlier versions are not specified, that's too much work.
 
 When a `@types` dependency updates, they almost always don't affect anything.
 
+## v0.36.7
+
+- (use) Fix disabled strategies appearing enabled after switching tabs
+- (use) Fix Update candidates sometimes not running after being re-enabled
+- (css) Fix grid borders and candidate contrast when printing
+- (ci) Deploy Pages only once, from main
+
 ## v0.36.6
 
 - (use) Fix the extra empty line at the end of the digit export: `to81()` now returns nine newline-separated rows without a trailing newline.

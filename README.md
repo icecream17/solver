@@ -18,7 +18,7 @@ If there's a "not recognized" error, search stackoverflow about adding node to p
 
 Congrats! You've installed all the dependencies!
 
-You can try the current dev code with `yarn start` (open the local URL Vite prints).
+You can try the current dev code with `yarn start`
 
 ## production build
 

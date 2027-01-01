@@ -43,6 +43,7 @@
     "unicorn",
     "write-good-comments"
   ],
+  "globals": { "vi": "readonly" },
   "reportUnusedDisableDirectives": true,
   "rules": {
     "no-alert": "error", // It's deprecated
@@ -130,6 +131,7 @@
     "@typescript-eslint/no-use-before-define": "error"
   },
   "settings": {
+    "jest": { "version": 27, "globalAliases": { "jest": ["vi"] } },
     "linkComponents": [
       "ExternalLink"
     ]

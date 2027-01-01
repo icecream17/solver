@@ -1,7 +1,7 @@
 import deprecate from './deprecate';
 
 test('deprecate', () => {
-   const mockFn = jest.fn()
+   const mockFn = vi.fn()
    console.warn = mockFn
 
    let calls = 0

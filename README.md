@@ -18,7 +18,7 @@ If there's a "not recognized" error, search stackoverflow about adding node to p
 
 Congrats! You've installed all the dependencies!
 
-You can try the current dev code with `yarn start`
+You can try the current dev code with `yarn start` (open the local URL Vite prints).
 
 ## production build
 
@@ -28,8 +28,6 @@ yarn preview
 ```
 
 Vite builds into `dist/` using `index.html`; Pages deploys that directory.
-CRA still runs `yarn start` and Jest during the migration. For the temporary CRA
-production fallback, use `yarn build:cra` (output `build/`) and `yarn analyze:cra`.
 
 ## file structure
 
@@ -50,22 +48,6 @@ Plus, at some point I'd want to support variants: <https://github.com/dclamage/S
 ## yarn
 
 This project uses yarn. It's probably also possible to install with npm.
-
-## Silly dependency note
-
-The temporary CRA build has a mysterious error when compiling:
-
-```
-TypeError: Cannot set property mark of #<Object> which has only a getter
-    at Object.connectTypeScriptPerformance (.\solver\node_modules\fork-ts-checker-webpack-plugin\lib\typescript-reporter\profile\TypeScriptPerformance.js:12:36)
-    at createTypeScriptReporter (.\solver\node_modules\fork-ts-checker-webpack-plugin\lib\typescript-reporter\reporter\TypeScriptReporter.js:40:49)
-    at Object.<anonymous> (.\solver\node_modules\fork-ts-checker-webpack-plugin\lib\reporter\rep
-```
-
-This is some incompatibility between `create-react-app` > `fork-ts-checker-webpack-plugin` and Typescript 5, but it does
-not seem to affect anything. According to Copilot:
-
-> The error occurs in the performance profiling code of the plugin, which is not critical for the actual type-checking process. As a result, the type-checking and build process continue to work correctly despite the error.
 
 ## Node version
 

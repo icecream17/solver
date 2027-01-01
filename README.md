@@ -20,16 +20,16 @@ Congrats! You've installed all the dependencies!
 
 You can try the current dev code with `yarn start`
 
-## experimental Vite build
+## production build
 
 ```sh
-yarn build:vite
-yarn preview:vite
+yarn build
+yarn preview
 ```
 
-Vite builds into `dist/` using `index.html` while CRA uses `public/index.html` and `build/`.
-
-Run the production smoke test with `yarn test:browser dist`.
+Vite builds into `dist/` using `index.html`; Pages deploys that directory.
+CRA still runs `yarn start` and Jest during the migration. For the temporary CRA
+production fallback, use `yarn build:cra` (output `build/`) and `yarn analyze:cra`.
 
 ## production browser smoke test
 
@@ -46,7 +46,7 @@ yarn test:browser
 ```
 
 The test serves the existing build locally and closes the browser and server when
-finished. For a different build output directory, use e.g. `yarn test:browser dist`.
+finished. It defaults to `dist/`; test the CRA fallback with `yarn test:browser build`.
 If the browser download is unavailable, the test can use an installed Chromium
 via the `CHROMIUM_EXECUTABLE_PATH` environment variable.
 It checks mobile stacking, not touch editing or exact screenshots. It is optional
@@ -74,7 +74,7 @@ This project uses yarn. It's probably also possible to install with npm.
 
 ## Silly dependency note
 
-There is a mysterious error when compiling:
+The temporary CRA build has a mysterious error when compiling:
 
 ```
 TypeError: Cannot set property mark of #<Object> which has only a getter

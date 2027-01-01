@@ -6,7 +6,7 @@ import { extname, relative, resolve } from 'node:path'
 import { chromium } from 'playwright'
 import { expect } from 'playwright/test'
 
-const root = resolve(process.argv[2] ?? 'build')
+const root = resolve(process.argv[2] ?? 'dist')
 const { version } = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8'))
 await readFile(resolve(root, 'index.html')) // Fail early if no production build.
 const types = {

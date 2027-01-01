@@ -42,12 +42,10 @@ export default class PureSudoku {
     * Convert the sudoku into nine rows, separated by newlines with no trailing newline.
     * "0" = a cell with no candidates
     * "." = an unsolved cell
-    * Candidate subsets are lost; use to729() to preserve all candidates.
     */
    to81 () {
-      const rows = []
+      let str = ""
       for (const row of this.data) {
-         let str = ""
          for (const cell of row) {
             if (cell.length === 1) {
                str += cell[0]
@@ -57,9 +55,9 @@ export default class PureSudoku {
                str += "."
             }
          }
-         rows.push(str)
+         str += "\n"
       }
-      return rows.join("\n")
+      return str.slice(0, -1)
    }
 
    /**

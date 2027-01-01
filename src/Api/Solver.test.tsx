@@ -69,8 +69,9 @@ test("Strategy index goes to 1 next", async () => {
 test("Stays at first strategy when board is invalid", async () => {
    await importBoard(BOARDS["Invalid board"])
    userEvent.click(screen.getByRole("button", { name: "step" }))
-   userEvent.click(screen.getByRole("button", { name: "step" }))
-   await waitFor(() => expect(currentStrategyIndex()).toBe(0))
+   await waitFor(() => expect(screen.getByRole("status", { name: "Status for Check for solved" })).toHaveTextContent(/^Error!$/))
+   expect(currentStrategyIndex()).toBe(0)
+   expect(screen.getByRole("status", { name: "" })).toHaveClass("error")
 })
 
 test("After a strategy success, the index is 0 again", async () => {

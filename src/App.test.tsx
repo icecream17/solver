@@ -56,7 +56,7 @@ test("The prompt system", async () => {
    expect(closeButton).toBeInTheDocument()
    userEvent.click(closeButton)
    expect(closeButton).not.toBeInTheDocument()
-   expect(promptPromise).resolves.toBeNull()
+   await expect(promptPromise).resolves.toBeNull()
 
    // Submit
    const promptPromise2 = customAsyncPrompt(testTitle, testText)
@@ -66,7 +66,7 @@ test("The prompt system", async () => {
    userEvent.type(inputElement, testText) // Make sure the input isn't disabled or readonly or something.
    expect(inputElement.value).toBe(testText)
    userEvent.click(submitButton)
-   expect(promptPromise2).resolves.toBe(testText)
+   await expect(promptPromise2).resolves.toBe(testText)
 
    // Submit with default result
    const promptPromise3 = customAsyncPrompt(testTitle, testText, testText)
@@ -75,7 +75,7 @@ test("The prompt system", async () => {
    const submitButtonAgain = screen.getByRole('button', { name: 'Submit' })
    expect(inputElementAgain.value).toBe(testText)
    userEvent.click(submitButtonAgain)
-   expect(promptPromise3).resolves.toBe(testText)
+   await expect(promptPromise3).resolves.toBe(testText)
 })
 
 test.todo("Strategy control testing")

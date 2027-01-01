@@ -207,7 +207,7 @@ describe('strategies', () => {
 
       test('Fails', () => {
          render(<App />)
-         jest.spyOn(window._custom, 'alert').mockImplementation()
+         jest.spyOn(window._custom, 'alert').mockImplementation(() => {})
 
          const testSudoku = setupSudoku(`
             123456...

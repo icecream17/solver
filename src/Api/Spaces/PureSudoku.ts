@@ -39,7 +39,7 @@ export default class PureSudoku {
    }
 
    /**
-    * Convert the sudoku into 81 digits
+    * Convert the sudoku into nine rows, separated by newlines with no trailing newline.
     * "0" = a cell with no candidates
     * "." = an unsolved cell
     */
@@ -57,7 +57,7 @@ export default class PureSudoku {
          }
          str += "\n"
       }
-      return str
+      return str.slice(0, -1)
    }
 
    /**

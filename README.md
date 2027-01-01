@@ -31,27 +31,6 @@ Vite builds into `dist/` using `index.html`; Pages deploys that directory.
 CRA still runs `yarn start` and Jest during the migration. For the temporary CRA
 production fallback, use `yarn build:cra` (output `build/`) and `yarn analyze:cra`.
 
-## production browser smoke test
-
-The regular tests cover behavior in detail. A small Chromium smoke test exercises
-the built app at its GitHub Pages path (`/solver/`), including keyboard focus,
-multi-cell editing, import/export, strategy controls, notices and print/mobile layout.
-
-After installing dependencies:
-
-```sh
-yarn playwright install chromium
-yarn build
-yarn test:browser
-```
-
-The test serves the existing build locally and closes the browser and server when
-finished. It defaults to `dist/`; test the CRA fallback with `yarn test:browser build`.
-If the browser download is unavailable, the test can use an installed Chromium
-via the `CHROMIUM_EXECUTABLE_PATH` environment variable.
-It checks mobile stacking, not touch editing or exact screenshots. It is optional
-and does not change the deployed build or the normal test suite.
-
 ## file structure
 
 Hopefully the folders are helpful and the code is clear enough.\

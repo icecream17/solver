@@ -13,7 +13,7 @@ When a `@types` dependency updates, they almost always don't affect anything.
 
 ## v0.36.6
 
-- (use) Fix the extra empty line at the end of the digit export: `to81()` now returns nine newline-separated rows without a trailing newline.
+- (use) Fix the extra empty line at the end of the 81-digit export.
 
 ## v0.36.5
 

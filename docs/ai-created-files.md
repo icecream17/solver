@@ -7,7 +7,7 @@ An inventory of whole files created by AI, not a list of every file that AI has 
 | File | Origin | Purpose and maintenance |
 | --- | --- | --- |
 | [`scripts/browser-smoke.mjs`](../scripts/browser-smoke.mjs) | [#638](https://github.com/icecream17/solver/pull/638), explicitly AI-generated | Optional Playwright check of the production build served under `/solver/`. Covers keyboard focus/editing, prompts and serialization, strategy state, error notices, print and mobile layout. Run `yarn build && yarn test:browser`; see the [README](../README.md#production-browser-smoke-test) for Chromium setup and alternate build directories. Update the assertions when the corresponding intended behavior changes. |
-| [`docs/ai-created-files.md`](ai-created-files.md) | AI-written with this inventory | Keep file origin, subsequent mixed authorship, and maintenance guidance visible. Update when a relevant new file lands on `main` or is moved. |
+| [`docs/ai-created-files.md`](ai-created-files.md) | [#639](https://github.com/icecream17/solver/pull/639), AI-written with this inventory | Keep file origin, subsequent mixed authorship, and maintenance guidance visible. Update when a relevant new file lands on `main` or is moved. |
 
 ## Other possible AI-created files (unconfirmed or mixed)
 

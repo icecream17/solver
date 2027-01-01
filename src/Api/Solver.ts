@@ -59,16 +59,11 @@ export default class Solver {
          }
       }
 
-      // Usually what happens here is that the strategy fails,
-      // and is skipped. Which is practically the same as doing one step.
-
-      // Exception: "check for solved" isn't really a strategy
+      // An unchanged solved count doesn't imply candidates are already updated.
       else if (this.strategyIndex === 0) {
-         this.strategyIndex = 1 // sneaky, next if statement will skip "update candidates" iff "check for solved" failed
-         this.skippable[0] = true // shouldn't matter, but set for clarity
-      }
-
-      if (!success) {
+         this.strategyIndex = 1 // sneaky, the loop below skips "update candidates" iff it is skippable or disabled
+      } else if (!success && !this.disabled[this.strategyIndex]) {
+         // Only cache failed strategies, not ones we skipped because they were disabled.
          this.skippable[this.strategyIndex] = true
       }
 

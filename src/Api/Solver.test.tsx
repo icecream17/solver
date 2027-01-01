@@ -25,6 +25,28 @@ test("No visuallyCurrentStrategy by default", () => {
    expect(visuallyCurrentStrategy()).toBeUndefined()
 })
 
+test.each([false, true])("Re-enabling candidate propagation runs it again (already selected: %s)", async (selected) => {
+   await importBoard('1' + '.'.repeat(80))
+   if (selected) {
+      userEvent.click(screen.getByRole("button", { name: "step" }))
+   }
+   await waitFor(() => expect(currentStrategyIndex()).toBe(selected ? 0 : -2))
+
+   const toggle = screen.getByRole("switch", { name: "Toggle Update candidates" })
+   userEvent.click(toggle)
+   userEvent.click(screen.getByRole("button", { name: "go" }))
+   await waitFor(() => expect(screen.getByRole("status", { name: "Status for XY Chain" })).toHaveTextContent("No"), { timeout: 10_000 })
+   expect(getButtonCellElement(0, 1)).toHaveTextContent(/^$/)
+   expect(screen.getByRole("status", { name: "Status for Update candidates" })).toHaveTextContent(/^$/)
+
+   userEvent.click(toggle)
+   userEvent.click(screen.getByRole("button", { name: "go" }))
+   await waitFor(() => expect(screen.getByRole("status", { name: "Status for Update candidates" })).toHaveTextContent("20"))
+   expect(getButtonCellElement(0, 1)).toHaveTextContent(/^23456789$/)
+   expect(getButtonCellElement(1, 1)).toHaveTextContent(/^23456789$/)
+   expect(getButtonCellElement(4, 4)).toHaveTextContent(/^$/)
+})
+
 test("Strategy index starts at 0", async () => {
    await importBoard(BOARDS["Simple sudoku"])
 

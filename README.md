@@ -27,12 +27,9 @@ yarn build:vite
 yarn preview:vite
 ```
 
-Open `http://localhost:4173/solver/` when the preview is running. Vite builds the
-same React app into `dist/` using the root `index.html`; CRA still uses
-`public/index.html` and `build/`. The usual CRA commands and GitHub Pages
-deployment remain unchanged.
+Vite builds into `dist/` using `index.html` while CRA uses `public/index.html` and `build/`.
 
-To run the production smoke test against the Vite output: `yarn test:browser dist`.
+Run the production smoke test with `yarn test:browser dist`.
 
 ## production browser smoke test
 
@@ -93,6 +90,4 @@ not seem to affect anything. According to Copilot:
 
 ## Node version
 
-The Vite build requires Node.js `>=22.12.0`. The app also uses `Set.prototype.isSubsetOf`.
-
-Also, `@types/node` is usually on one of the latest versions, since github actions eventually deprecates old versions of node. If `@types/node` is incompatible with an earlier version of node, you can try downgrading the dependency, or post an issue if it doesn't work.
+Node runs the development, build and test tools, not the browser app. CI uses Node 24 or newer; Vite declares its own Node requirement.

@@ -113,7 +113,9 @@ try {
    // Invalid board notice reaches the visible UI.
    await importBoard('11' + '.'.repeat(79))
    await button('step').click()
-   await expect(notice).toContainText('Two (or more) 1s in row A!')
+   await expect(notice).toBeVisible()
+   await expect(notice).toHaveClass(/\berror\b/)
+   await expect(status('Check for solved')).toHaveClass(/\berror\b/)
    await button('Ok').click()
    await importBoard(oneGiven)
    await tab('solving tools').click()

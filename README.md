@@ -93,6 +93,6 @@ not seem to affect anything. According to Copilot:
 
 ## Node version
 
-This project does not seem to use node, but just in case, this uses `Set.prototype.isSubsetOf`, so your node version must be `>=22.0.0`.
+The Vite build requires Node.js `>=22.12.0`. The app also uses `Set.prototype.isSubsetOf`.
 
 Also, `@types/node` is usually on one of the latest versions, since github actions eventually deprecates old versions of node. If `@types/node` is incompatible with an earlier version of node, you can try downgrading the dependency, or post an issue if it doesn't work.

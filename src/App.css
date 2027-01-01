@@ -19,6 +19,7 @@
    --link-active-color: tomato;
    --text-color: whitesmoke;
    --border-color: white;
+   --solved-candidate-color: lightgreen;
    --maroon: maroon; /* rgb(139, 0, 0)? */
    --red: #ec3e31;
    --orange: orange;
@@ -27,6 +28,20 @@
    --light-green: #0c0;
    --green: green;
    --purple: rebeccapurple;
+}
+
+/* Keep the print palette after the default palette so its variables win. */
+@media print {
+   :root {
+      color-scheme: light;
+      --text-color: black;
+      --background-color: white;
+      --border-color: black;
+      --solved-candidate-color: green;
+      --link-color: rgb(0, 0, 238);
+      --link-active-color: red;
+      --link-visited-color: rgb(85, 26, 139);
+   }
 }
 
 .App {

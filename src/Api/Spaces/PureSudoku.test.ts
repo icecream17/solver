@@ -27,7 +27,7 @@ test('it imports', () => {
    expect(testSudoku.import(`https://www.sudokuwiki.org/sudoku.htm?bd=000000001004060208070320400900018000005000600000540009008037040609080300100000000`).success).toBe(true)
 })
 
-test.each([' ', '\t', '\n', '\r\n'])('importing candidate grids separated by %p', separator => {
+test.each([' ', '\t', '\n', '\r\n'])('importing candidate grids separated by %j', separator => {
    const cells = Array.from({ length: 81 }, (_, index) => index % 2 === 0 ? '12' : '345')
    const testSudoku = new PureSudoku()
 

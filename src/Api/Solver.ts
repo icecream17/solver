@@ -61,7 +61,7 @@ export default class Solver {
 
       // An unchanged solved count doesn't imply candidates are already updated.
       else if (this.strategyIndex === 0) {
-         this.strategyIndex = 1
+         this.strategyIndex = 1 // sneaky, the loop below skips "update candidates" iff it is skippable or disabled
       } else if (!success && !this.disabled[this.strategyIndex]) {
          // Only cache failed strategies, not ones we skipped because they were disabled.
          this.skippable[this.strategyIndex] = true

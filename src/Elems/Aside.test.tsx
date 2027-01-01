@@ -60,12 +60,12 @@ test('strategy togglers reflect disabled state after switching tabs', () => {
    switchTab('strategies')
 
    expect(updateCandidates()).not.toBeChecked()
-   expect(updateCandidates().parentElement).toHaveClass('disabled')
+   expect(screen.getByRole('listitem', { name: 'Update candidates' })).toHaveClass('disabled')
    expect(screen.getByRole('switch', { name: 'Toggle Hidden singles' })).toBeChecked()
 
    userEvent.click(updateCandidates())
    switchTab('solving tools')
    switchTab('strategies')
    expect(updateCandidates()).toBeChecked()
-   expect(updateCandidates().parentElement).not.toHaveClass('disabled')
+   expect(screen.getByRole('listitem', { name: 'Update candidates' })).not.toHaveClass('disabled')
 })

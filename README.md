@@ -20,6 +20,20 @@ Congrats! You've installed all the dependencies!
 
 You can try the current dev code with `yarn start`
 
+## experimental Vite build
+
+```sh
+yarn build:vite
+yarn preview:vite
+```
+
+Open `http://localhost:4173/solver/` when the preview is running. Vite builds the
+same React app into `dist/` using the root `index.html`; CRA still uses
+`public/index.html` and `build/`. The usual CRA commands and GitHub Pages
+deployment remain unchanged.
+
+To run the production smoke test against the Vite output: `yarn test:browser dist`.
+
 ## production browser smoke test
 
 The regular tests cover behavior in detail. A small Chromium smoke test exercises

@@ -27,12 +27,15 @@
     "eslint-plugin-unicorn": "^40.1.0",
     "eslint-plugin-write-good-comments": "^0.2.0",
     "playwright": "1.62.1",
-    "source-map-explorer": "^2.5.2"
+    "source-map-explorer": "^2.5.2",
+    "vite": "6.4.6"
   },
   "scripts": {
     "analyze": "source-map-explorer 'build/static/js/*.js'",
     "start": "react-scripts start",
     "build": "react-scripts build",
+    "build:vite": "vite build",
+    "preview:vite": "vite preview",
     "test": "react-scripts test",
     "test:browser": "node scripts/browser-smoke.mjs",
     "eject": "react-scripts eject",

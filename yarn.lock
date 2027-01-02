@@ -2581,13 +2581,13 @@ __metadata:
   linkType: hard
 
 "@types/react@npm:^17.0.34":
-  version: 17.0.93
-  resolution: "@types/react@npm:17.0.93"
+  version: 17.0.95
+  resolution: "@types/react@npm:17.0.95"
   dependencies:
     "@types/prop-types": "*"
     "@types/scheduler": ^0.16
     csstype: ^3.2.2
-  checksum: 3620f58144cef74db73381b87caa171f42cbac4accc3c67a00383bb886672e5b3b4dd6f4f491f76ea90a5732494d8acb819f35f6c96af8ad04a3041731ac53c0
+  checksum: 2382d26132cf7ef4642e73840df77afee59206ffadbd1ee6f4626292f6be5333c7d36eadaf5e253c57bf01180d6223a71905858785e633c836043472556a8631
   languageName: node
   linkType: hard
 

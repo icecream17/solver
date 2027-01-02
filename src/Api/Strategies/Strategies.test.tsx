@@ -207,7 +207,7 @@ describe('strategies', () => {
 
       test('Fails', () => {
          render(<App />)
-         jest.spyOn(window._custom, 'alert').mockImplementation(() => {})
+         vi.spyOn(window._custom, 'alert').mockImplementation(() => {})
 
          const testSudoku = setupSudoku(`
             123456...
@@ -227,7 +227,7 @@ describe('strategies', () => {
          })
 
          expect(window._custom.alert).toHaveBeenCalled()
-         jest.restoreAllMocks()
+         vi.restoreAllMocks()
       })
 
       test('When a conjugate is a subset of another', () => {

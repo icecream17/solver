@@ -6,7 +6,7 @@ beforeEach(() => {
 })
 
 test.each(['blur', 'contextmenu'])('cancelling on %s keeps held keys for resuming', eventType => {
-   const listener = jest.fn()
+   const listener = vi.fn()
    addListener(listener)
 
    try {

@@ -4072,11 +4072,11 @@ __metadata:
   linkType: hard
 
 "eslint-plugin-react-perf@npm:^3.3.0":
-  version: 3.3.3
-  resolution: "eslint-plugin-react-perf@npm:3.3.3"
+  version: 3.4.1
+  resolution: "eslint-plugin-react-perf@npm:3.4.1"
   peerDependencies:
-    eslint: ^3.0.0 || ^4.0.0 || ^5.0.0 || ^6.0.0 || ^7.0.0 || ^8.0.0 || ^9.0.0
-  checksum: 9ff63723fbedd96f1992afca11bc1f8336f6ce86ea2240cddcb487d65a678b289f772010175b102e73f06e58a243434f2de2dbbbf897f9e7629b908fa7829d70
+    eslint: ^3.0.0 || ^4.0.0 || ^5.0.0 || ^6.0.0 || ^7.0.0 || ^8.0.0 || ^9.0.0 || ^10.0.0
+  checksum: d1c8fd3791a7b7b1f6ebd964023de90d281b4bed0759ab042e70e35edda6bceec30d1466d40e83a7f01a244696ad1dee6038157e9825888987b64ac83389fc28
   languageName: node
   linkType: hard
 
